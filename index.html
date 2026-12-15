@@ -432,6 +432,15 @@
             cursor: zoom-in;
         }
 
+        .show .carousel-track video {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000;
+            display: block;
+        }
+
         .show .carousel-track .carousel-placeholder {
             flex: 0 0 100%;
             width: 100%;
@@ -829,6 +838,57 @@
             color: var(--accent);
         }
 
+        .proj-body ul li code {
+            font-family: var(--mono);
+            font-size: 0.86em;
+            color: var(--accent);
+            background: rgba(108, 158, 255, .1);
+            border: 1px solid rgba(108, 158, 255, .2);
+            border-radius: 5px;
+            padding: 1px 6px;
+        }
+
+        /* ===== 项目详情内链接 ===== */
+        .proj-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 4px;
+            font-size: 13.5px;
+        }
+
+        .proj-links a {
+            color: var(--accent);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .proj-links a:hover {
+            text-decoration: underline;
+        }
+
+        .proj-body .carousel-track {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin-top: 6px;
+        }
+
+        .proj-body .carousel img,
+        .proj-body .carousel video {
+            width: 100%;
+            display: block;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: #0a1522;
+        }
+
+        .proj-body .carousel img {
+            cursor: zoom-in;
+        }
+
         /* ===== 代码块 ===== */
         .code-block {
             background: #0a1522;
@@ -1140,7 +1200,37 @@
         </div>
 
         <div class="showcase">
-            <!-- 作品1：AIOS -->
+            <!-- 作品1：移动 CMHK AI Agent 互动体验 -->
+            <div class="show reveal">
+                <div class="media">
+                    <span class="stage">AI Agent</span>
+                    <div class="carousel" data-carousel>
+                        <div class="carousel-track">
+                            <img src="images/digital-cmhk.jpeg" alt="移动 CMHK AI Agent 互动体验界面" onclick="openLightbox('images/digital-cmhk.jpeg')" />
+                            <video src="video/digital-h5.mp4" controls playsinline preload="metadata" poster="images/digital-cmhk.jpeg"></video>
+                        </div>
+                        <button class="carousel-btn prev" aria-label="上一张"><i class="fas fa-chevron-left"></i></button>
+                        <button class="carousel-btn next" aria-label="下一张"><i class="fas fa-chevron-right"></i></button>
+                        <div class="carousel-dots"></div>
+                    </div>
+                </div>
+                <div class="body">
+                    <h3>移动 CMHK AI Agent 互动体验</h3>
+                    <p>为香港移动「移动安全管家」打造的展厅级 AI Agent 互动终端：语音唤醒 → 主动引导 → 深度讲解 → 办理转化四阶段闭环，规则与素材由运营端在线配置，端上零代码换业务。</p>
+                    <div class="tag-row">
+                        <span class="tag">FastAPI / WebSocket</span>
+                        <span class="tag">M5-TTS</span>
+                        <span class="tag">SenseVoice</span>
+                        <span class="tag">OpenAI Realtime</span>
+                    </div>
+                    <div class="item-links">
+                        <a href="https://xiaoyin.dbcpaas.com:10445/demo-cmhk" target="_blank"><i class="fas fa-link"></i> 在线体验</a>
+                        <a href="video/digital-h5.mp4" target="_blank"><i class="fas fa-video"></i> 视频</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 作品2：AIOS -->
             <div class="show reveal">
                 <div class="media">
                     <span class="stage">平台</span>
@@ -1295,7 +1385,7 @@
             <div class="rule"></div>
         </div>
         <p class="intro reveal">
-            7 年+ Java 后端开发经验，近两年深耕 AI 智能体平台与全栈架构。具备 <b>Agent 调度体系</b>、<b>MCP 工具体系</b>、<b>RAG 知识库</b>、<b>上下文工程</b> 等大模型应用落地经验。能够独立完成从后端架构设计、模型接入、工具体系建设到前端交互展示的完整 AI 应用开发流程。熟悉 <b>微服务</b>、<b>高并发</b>、<b>容器化部署</b>，具备从 0 到 1 搭建企业级系统的能力。善于性能调优、故障排查，乐于技术分享与团队协作。多次获得公司绩效"优秀"评级，具备 T4 职级所需的专业知识、运维能力、开发能力、业务能力及架构能力。
+            7 年+ Java 后端开发经验，近两年深耕 AI 智能体平台与全栈架构。具备 <b>Agent 调度体系</b>、<b>MCP 工具体系</b>、<b>RAG 知识库</b>、<b>上下文工程</b> 等大模型应用落地经验，并具备 <b>语音交互</b>（流式 TTS / 实时 ASR / 语音唤醒）端到端交付能力。能够独立完成从后端架构设计、模型接入、工具体系建设到前端交互展示的完整 AI 应用开发流程。熟悉 <b>微服务</b>、<b>高并发</b>、<b>容器化部署</b>，具备从 0 到 1 搭建企业级系统的能力。善于性能调优、故障排查，乐于技术分享与团队协作。多次获得公司绩效"优秀"评级，具备 T4 职级所需的专业知识、运维能力、开发能力、业务能力及架构能力。
         </p>
     </div>
 </section>
@@ -1313,12 +1403,13 @@
         <div class="skill-list reveal">
             <div class="skill-row"><span class="idx">01</span><span class="name">Java / Spring 生态</span><span class="desc">Spring Boot、Spring Cloud、MyBatis、Dubbo、微服务架构设计、高并发处理、JVM 调优</span></div>
             <div class="skill-row"><span class="idx">02</span><span class="name">AI 应用开发</span><span class="desc">Agent 架构（ReAct）、MCP 协议、RAG 知识库、Prompt 工程、多模型接入调度（OpenAI/国内大模型）</span></div>
-            <div class="skill-row"><span class="idx">03</span><span class="name">前端开发</span><span class="desc">React 18、TypeScript、Ant Design、响应式设计、流式交互（SSE/WebSocket）</span></div>
-            <div class="skill-row"><span class="idx">04</span><span class="name">数据库与中间件</span><span class="desc">MySQL、Redis、Qdrant 向量数据库、性能调优、索引设计、缓存策略、批量处理优化</span></div>
-            <div class="skill-row"><span class="idx">05</span><span class="name">运维与部署</span><span class="desc">Docker、Docker Compose、Nginx、Jenkins、CI/CD、华为云生产环境部署、故障排查（Arthas、jstack、top）</span></div>
-            <div class="skill-row"><span class="idx">06</span><span class="name">设计模式与架构</span><span class="desc">单例、观察者、工厂等设计模式；分布式系统设计、多租户 SaaS 架构、领域驱动设计</span></div>
-            <div class="skill-row"><span class="idx">07</span><span class="name">业务能力</span><span class="desc">物联网账单流程、语音通知对接、freeswitch 集成、国际短信/语音业务、营销平台全流程</span></div>
-            <div class="skill-row"><span class="idx">08</span><span class="name">团队协作与敬业</span><span class="desc">主动沟通、任务协调、代码审查、文档沉淀（部署文档/经验总结）、加班攻坚、带教新员工</span></div>
+            <div class="skill-row"><span class="idx">03</span><span class="name">语音交互 / 实时音视频</span><span class="desc">流式语音合成（TTS）、实时语音识别（ASR）、WebSocket 音频流、AudioWorklet 播放、语音唤醒与打断、粤语/简繁本地化</span></div>
+            <div class="skill-row"><span class="idx">04</span><span class="name">前端开发</span><span class="desc">React 18、TypeScript、Ant Design、响应式设计、流式交互（SSE/WebSocket）</span></div>
+            <div class="skill-row"><span class="idx">05</span><span class="name">数据库与中间件</span><span class="desc">MySQL、Redis、Qdrant 向量数据库、性能调优、索引设计、缓存策略、批量处理优化</span></div>
+            <div class="skill-row"><span class="idx">06</span><span class="name">运维与部署</span><span class="desc">Docker、Docker Compose、Nginx、systemd、Jenkins、CI/CD、华为云生产环境部署、故障排查（Arthas、jstack、top）</span></div>
+            <div class="skill-row"><span class="idx">07</span><span class="name">设计模式与架构</span><span class="desc">单例、观察者、工厂等设计模式；分布式系统设计、多租户 SaaS 架构、领域驱动设计</span></div>
+            <div class="skill-row"><span class="idx">08</span><span class="name">业务能力</span><span class="desc">物联网账单流程、语音通知对接、freeswitch 集成、国际短信/语音业务、营销平台全流程</span></div>
+            <div class="skill-row"><span class="idx">09</span><span class="name">团队协作与敬业</span><span class="desc">主动沟通、任务协调、代码审查、文档沉淀（部署文档/经验总结）、加班攻坚、带教新员工</span></div>
         </div>
     </div>
 </section>
@@ -1352,6 +1443,7 @@
                     <span class="tag">Docker</span>
                 </div>
                 <ul>
+                    <li><strong>移动 CMHK AI Agent 互动体验（2026.11-至今）</strong>：为香港移动展厅场景从 0 到 1 交付语音 AI 互动终端，独立完成 M5-TTS 流式语音合成 + SenseVoice 实时识别 + OpenAI Realtime 粤语引擎的语音链路，以及运营端规则引擎与四阶段互动流程设计；华为云纯 CPU 环境部署（systemd + Nginx TLS 反代），断网兜底内容包保证现场可演示。</li>
                     <li><strong>AIOS 平台（2025-至今）</strong>：主导企业级 AI Agent 平台全栈开发，基于 FastAPI + React + Docker，实现多租户、MCP 协议、记忆系统；独立完成落地页系统、多语言国际化、5+ 智能体开发；性能优化（内存降低 60%，并发提升 4 倍）；负责华为云生产环境搭建与运维。</li>
                     <li><strong>SmartLink 营销平台（2026-至今）</strong>：从零搭建 Spring Boot 多模块项目，设计多租户 SaaS 数据隔离；对接 5G 消息、短信、IVR、小红书等多渠道；基于 LLM Function Calling 实现 AI 问数、AI 雀报；完成前端工程及网格通 SSO 集成。</li>
                     <li><strong>新加坡数字人（2024.08-2024.11）</strong>：独立完成项目架构、数据库设计及核心开发，集成 Zego 数字人 SDK、Azure 语音、Dify AI，支持中英双语及一体机适配；负责华为云部署与 Jenkins CI/CD。</li>
@@ -1409,10 +1501,53 @@
                 </div>
             </div>
 
-            <!-- 项目2：SmartLink -->
+            <!-- 项目2：移动 CMHK AI Agent 互动体验 -->
             <div class="proj-card">
                 <button class="proj-head" onclick="toggleProj(this)" aria-expanded="false">
                     <span class="no">02</span>
+                    <span class="t">
+                        <h3>移动 CMHK AI Agent 互动体验</h3>
+                        <p>端到端开发 &amp; 部署 · 2026.11 — 至今</p>
+                    </span>
+                    <span class="chev">▾</span>
+                </button>
+                <div class="proj-body">
+                    <div class="tl-tech">
+                        <span class="tag">Python 3.9</span>
+                        <span class="tag">FastAPI</span>
+                        <span class="tag">WebSocket</span>
+                        <span class="tag">M5-TTS</span>
+                        <span class="tag">SenseVoice</span>
+                        <span class="tag">OpenAI Realtime</span>
+                        <span class="tag">Spring Boot 3.5</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">Nginx / systemd</span>
+                    </div>
+                    <ul>
+                        <li><strong>业务落地</strong>：面向香港移动（CMHK）「移动安全管家」展厅场景，设计并实现「关键词唤醒 → 主动引导 → 深度讲解 → 办理转化」四阶段互动闭环，覆盖从卖点播报、功能/场景分层讲解到资费引导与二维码办理转化的完整链路。</li>
+                        <li><strong>语音链路</strong>：自建 M5-TTS CPU 推理流式语音合成（PCM16 分片经 WebSocket 下发、AudioWorklet 端侧播放）与 SenseVoice 实时 ASR（粤语识别 + 关键词唤醒），并接入 OpenAI Realtime（gpt-realtime）粤语音色作为可选引擎，端上支持引擎/音色热切换与打断。</li>
+                        <li><strong>运营端驱动</strong>：在 Spring Boot 数字人运营端扩展对话规则模型（新增 <code>stage</code>、<code>options</code> 字段与多场景 <code>scene</code> 维度），以「关键词 → 固定应答 + 素材 + 快捷选项」表达四阶段流程，运营人员零代码即可调整话术与素材。</li>
+                        <li><strong>健壮性设计</strong>：实现规则命中即停 + sort_order 优先级调度，解决阶段间关键词子串冲突导致的错误命中；针对运营端不可达、场景未配置等异常，按场景回落内置兜底内容包，保证断网状态下仍可完整演示四阶段流程。</li>
+                        <li><strong>粤语本地化</strong>：实现简繁体互转与粤语口语化话术改写（你 / 嘅 / 喇 等），并内置发音修正规则，保证 TTS 朗读自然度。</li>
+                        <li><strong>部署运维</strong>：独立完成华为云生产环境从 0 到 1 搭建（Debian 11，8 核 32GB，纯 CPU 无 GPU），以 systemd 托管 TTS/ASR 双服务，Nginx 终止 TLS 并反代 WebSocket 与媒体流（<code>/ws/</code>、<code>/media/</code>），编写 setup/install 一键脚本、健康体检与日志监控脚本及完整部署手册。</li>
+                    </ul>
+                    <div class="carousel" data-carousel>
+                        <div class="carousel-track">
+                            <img src="images/digital-cmhk.jpeg" alt="移动 CMHK AI Agent 互动体验界面" onclick="openLightbox('images/digital-cmhk.jpeg')" />
+                            <video src="video/digital-h5.mp4" controls playsinline preload="none" poster="images/digital-cmhk.jpeg"></video>
+                        </div>
+                    </div>
+                    <div class="proj-links">
+                        <a href="https://xiaoyin.dbcpaas.com:10445/demo-cmhk" target="_blank"><i class="fas fa-link"></i> 在线体验</a>
+                        <a href="video/digital-h5.mp4" target="_blank"><i class="fas fa-video"></i> 演示视频</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目3：SmartLink -->
+            <div class="proj-card">
+                <button class="proj-head" onclick="toggleProj(this)" aria-expanded="false">
+                    <span class="no">03</span>
                     <span class="t">
                         <h3>SmartLink 智能营销平台</h3>
                         <p>全栈开发 · 2026.02 — 至今</p>
@@ -1443,7 +1578,7 @@
             <!-- 项目3：新加坡数字人 -->
             <div class="proj-card">
                 <button class="proj-head" onclick="toggleProj(this)" aria-expanded="false">
-                    <span class="no">03</span>
+                    <span class="no">04</span>
                     <span class="t">
                         <h3>新加坡互动数字人（中国银行）</h3>
                         <p>后端开发 &amp; 部署 · 2024.08 — 2024.11</p>
@@ -1475,7 +1610,7 @@
             <!-- 项目4：物联网 + 短信 -->
             <div class="proj-card">
                 <button class="proj-head" onclick="toggleProj(this)" aria-expanded="false">
-                    <span class="no">04</span>
+                    <span class="no">05</span>
                     <span class="t">
                         <h3>物联网管理平台 &amp; 短信平台</h3>
                         <p>核心开发 · 2017.08 — 2021.02</p>
@@ -1578,16 +1713,18 @@
     // ===== 作品轮播 =====
     document.querySelectorAll('[data-carousel]').forEach(function (carousel) {
         const track = carousel.querySelector('.carousel-track');
+        if (!track) return;
         const slides = Array.from(track.children);
         const dotsEl = carousel.querySelector('.carousel-dots');
         const prev = carousel.querySelector('.carousel-btn.prev');
         const next = carousel.querySelector('.carousel-btn.next');
         let index = 0;
 
-        if (slides.length <= 1) {
-            prev.style.display = 'none';
-            next.style.display = 'none';
-            dotsEl.style.display = 'none';
+        // 详情页内的单图轮播没有按钮与指示点，直接跳过
+        if (slides.length <= 1 || !prev || !next || !dotsEl) {
+            if (prev) prev.style.display = 'none';
+            if (next) next.style.display = 'none';
+            if (dotsEl) dotsEl.style.display = 'none';
             return;
         }
 
@@ -1607,6 +1744,16 @@
             track.style.transform = 'translateX(-' + (index * 100) + '%)';
             dots.forEach(function (d, di) {
                 d.classList.toggle('active', di === index);
+            });
+            // 视频页切换时暂停离开的幻灯片，避免后台继续播放声音
+            slides.forEach(function (slide, si) {
+                const v = slide.tagName === 'VIDEO' ? slide : slide.querySelector('video');
+                if (!v) return;
+                if (si === index) {
+                    v.play().catch(function () { /* 浏览器阻止自动播放时忽略 */ });
+                } else {
+                    v.pause();
+                }
             });
         }
 
